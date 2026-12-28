@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>EarthLive · Orbit</title>
+  <defs>
+    <radialGradient id="ocean" cx="30%" cy="17%" r="88%">
+      <stop stop-color="#65f5ff"/><stop offset=".35" stop-color="#128aff"/>
+      <stop offset=".7" stop-color="#1950df"/><stop offset="1" stop-color="#151b6a"/>
+    </radialGradient>
+    <linearGradient id="land" x1="0" x2=".92" y1=".1" y2=".86">
+      <stop stop-color="#dcfff2"/><stop offset=".38" stop-color="#54ffcf"/>
+      <stop offset=".8" stop-color="#00b6c1"/><stop offset="1" stop-color="#157ad7"/>
+    </linearGradient>
+    <linearGradient id="rim" x1=".2" y1="0" x2=".8" y2="1">
+      <stop stop-color="#c1fbff"/><stop offset=".45" stop-color="#46dafa"/>
+      <stop offset="1" stop-color="#5a67ff"/>
+    </linearGradient>
+    <linearGradient id="trail" x1="0" y1="0" x2="1" y2=".18">
+      <stop stop-color="#72d7ff"/><stop offset=".36" stop-color="#f8ffff"/>
+      <stop offset=".72" stop-color="#ffffff"/><stop offset="1" stop-color="#9dedff"/>
+    </linearGradient>
+    <clipPath id="disk"><circle cx="128" cy="128" r="104"/></clipPath>
+  </defs>
+  <path d="M9 199C-2 176 54 123 119 89S240 42 247 61" fill="none" stroke="#38affa" stroke-width="8"/>
+  <circle cx="128" cy="128" r="106" fill="url(#ocean)"/>
+  <g clip-path="url(#disk)">
+    <path fill="url(#land)" d="M92 27L113 38 101 49 103 58 86 66 86 76 74 84 80 96 98 88 107 97 120 102 130 98 133 105 145 109 155 102 145 95 141 81 153 85 168 104 182 96 190 112 202 118 209 101 208 87 219 76 199 36 142 12ZM83 107L110 102 116 111 139 112 149 130 164 138 144 157 137 180 119 199 109 197 104 175 93 164 94 149 76 143 65 130 69 119ZM24 78L47 77 51 98 42 111 47 127 61 145 49 157 34 150 20 134Z"/>
+    <path fill="#ffffff" opacity=".23" d="M20 129Q67 38 183 40Q129 6 79 31T20 129"/>
+    <path fill="#111254" opacity=".34" d="M185 31C238 116 154 241 51 200Q157 291 230 195Q272 102 185 31"/>
+  </g>
+  <circle cx="128" cy="128" r="104" fill="none" stroke="url(#rim)" stroke-width="5"/>
+  <path d="M8 193C6 248 248 120 248 63" fill="none" stroke="#091b70" stroke-width="17" opacity=".45"/>
+  <path fill="url(#trail)" d="M31 156C-62 277 252 96 243 62Q242 56 232 56C304 54 175 170 64 204Q-39 235 31 156Z"/>
+  <path fill="white" d="M207 15Q211 41 235 44Q211 47 207 73Q203 47 179 44Q203 41 207 15Z"/>
+</svg>

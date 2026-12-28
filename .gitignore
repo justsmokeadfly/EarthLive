@@ -1,0 +1,34 @@
+# Python and development tools
+__pycache__/
+*.pyc
+.venv/
+.mypy_cache/
+.pytest_cache/
+/.ruff_cache/
+.coverage
+htmlcov/
+.vscode/
+.idea/
+
+# Local profiles, downloaded images and encrypted settings backups
+/data/
+/cache/
+/logs/
+/wallpapers/
+/portable.flag
+/config.json
+/state.json
+/exoplanets.json
+*.v1.dpapi
+*.before-update.dpapi
+
+# PyInstaller, Inno Setup and release artifacts
+build/
+dist/
+*.spec.bak
+/installer/output/
+/EarthLive-*-Setup.exe
+/EarthLive-Setup-Latest.exe
+/EarthLive-*-Portable.zip
+/EarthLive-*-update.json
+/EarthLive-*-update.json.sigstore.json
