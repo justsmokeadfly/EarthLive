@@ -38,7 +38,7 @@ Use the same PowerShell session and choose the command for the feature you chang
 - [Display tests](infrastructure/test_displays.py) check the COM interface layout, filtering of disconnected monitors and handling of changes between selection and application.
 - [Updater tests](infrastructure/test_software_update.py) cover rejected packages, settings backups, a failed Portable launch and rollback. They use simulated downloads and installer actions.
 
-[The live card test](ui/test_live_card.py) creates an off-screen window with a temporary profile. It verifies both languages and six window sizes, including the compact sidebar. A browser mock checks the destination before and after a refresh without opening a browser.
+[The live card test](ui/test_live_card.py) creates an off-screen window with a temporary profile. It verifies both languages and the sidebar layout breakpoints, including the compact sidebar. A browser mock checks the destination before and after a refresh without opening a browser.
 
 ## Manual checks before a release
 

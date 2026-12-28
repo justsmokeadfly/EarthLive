@@ -48,8 +48,10 @@ def test_navigation_and_live_planet_link(tmp_path: Path, monkeypatch: pytest.Mon
     errors: list[Any] = []
     window.report_callback_exception = lambda *exc: errors.append(exc)
     try:
-        # Keep the test window off the user's desktop. No scheduler or tray.
-        window.geometry("1100x656+20000+20000")
+        # The Windows CI desktop is only 1024 pixels wide. Keep the wide
+        # case above the 850px sidebar breakpoint and below that limit.
+        # No scheduler or tray, and keep the window off the user's desktop.
+        window.geometry("960x656+20000+20000")
         window.update()
         assert window.title() == "EarthLive 1.0.0"
         assert PAGES == (
@@ -66,14 +68,14 @@ def test_navigation_and_live_planet_link(tmp_path: Path, monkeypatch: pytest.Mon
         assert window.sidebar.items["gallery"].cget("text") == "Галерея"
         assert window.sidebar.card.added.cget("text").endswith("21.01.2025")
         for size in (
-            "1100x656",
+            "960x656",
             "900x650",
             "900x649",
             "900x610",
             "900x525",
             "900x420",
             "570x420",
-            "1100x656",
+            "960x656",
         ):
             _resize(window, size)
             sidebar = window.sidebar
