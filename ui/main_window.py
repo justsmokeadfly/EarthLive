@@ -129,8 +129,10 @@ class MainWindow(ctk.CTk):
         if event and event.widget is not self:
             return
         scale = self._get_window_scaling()
-        width, height = self.winfo_width() / scale, self.winfo_height() / scale
-        layout = (self._collapsed or width < 850, height < 610, width < 720, height < 525)
+        width, height = round(self.winfo_width() / scale), round(self.winfo_height() / scale)
+        # Windows font metrics can make the eight padded rows taller than
+        # their requested heights. Reserve space for the full NASA card.
+        layout = (self._collapsed or width < 850, height < 650, width < 720, height < 525)
         if self._layout != layout:
             self._layout = layout
             self.sidebar.resize(layout[0], layout[1], layout[3])

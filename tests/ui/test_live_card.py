@@ -1,6 +1,7 @@
 from dataclasses import replace
 from datetime import UTC, date, datetime
 from pathlib import Path
+from time import monotonic
 from typing import Any
 from unittest.mock import patch
 
@@ -13,6 +14,23 @@ from config import ConfigPaths
 from domain.enums import Language
 from ui.main_window import MainWindow
 from ui.sidebar import PAGES
+
+
+def _resize(window: MainWindow, size: str) -> None:
+    # CustomTkinter temporarily locks the window size during a DPI change.
+    # Wait for the requested geometry before checking the actual widgets.
+    width, height = map(int, size.split("x"))
+    deadline = monotonic() + 4
+    while True:
+        window.geometry(size + "+20000+20000")
+        window.update()
+        scale = window._get_window_scaling()
+        actual = round(window.winfo_width() / scale), round(window.winfo_height() / scale)
+        if actual == (width, height):
+            return
+        assert monotonic() < deadline, (size, actual)
+        window.after(50, window.quit)
+        window.mainloop()
 
 
 def test_navigation_and_live_planet_link(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -47,11 +65,21 @@ def test_navigation_and_live_planet_link(tmp_path: Path, monkeypatch: pytest.Mon
         assert tuple(window.sidebar.items) == PAGES
         assert window.sidebar.items["gallery"].cget("text") == "Галерея"
         assert window.sidebar.card.added.cget("text").endswith("21.01.2025")
-        for size in ("1100x656", "900x610", "900x525", "900x420", "570x420", "1100x656"):
-            window.geometry(size + "+20000+20000")
-            window.update()
+        for size in (
+            "1100x656",
+            "900x650",
+            "900x649",
+            "900x610",
+            "900x525",
+            "900x420",
+            "570x420",
+            "1100x656",
+        ):
+            _resize(window, size)
             sidebar = window.sidebar
             card = sidebar.card
+            if size == "900x610":
+                assert sidebar.items["home"].cget("height") == 30
             if size in ("900x420", "570x420"):
                 assert sidebar.small.winfo_ismapped()
                 sidebar.small.invoke()

@@ -154,6 +154,7 @@ class Sidebar(ctk.CTkFrame):
             text="" if compact else "EarthLive",
             anchor="center" if compact else "w",
             height=30 if short else 39,
+            border_spacing=3 if compact or short else 10,
         )
         for key, btn in self.items.items():
             btn.configure(
